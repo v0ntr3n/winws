@@ -1,5 +1,6 @@
 CC ?= cc
-OPTIMIZE ?= -O3 -march=native -mtune=native -flto -fomit-frame-pointer -DNDEBUG
+ARCH_FLAGS ?=
+OPTIMIZE ?= -O3 $(ARCH_FLAGS) -flto -fomit-frame-pointer -DNDEBUG
 CFLAGS += -std=gnu99 $(OPTIMIZE) -flto=auto -ffunction-sections -fdata-sections
 CFLAGS_SYSTEMD = -DUSE_SYSTEMD
 CFLAGS_BSD = -Wno-address-of-packed-member
