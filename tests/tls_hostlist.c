@@ -30,7 +30,7 @@ int main(int argc __attribute__((unused)), char **argv __attribute__((unused)))
 	hello[5] = 2;
 	CHECK(!IsTLSClientHello(hello, sizeof(hello), false));
 
-	struct desync_profile dp;
+	struct desync_profile dp = {0};
 	dp_init(&dp);
 	LIST_INIT(&params.hostlists);
 	CHECK(RegisterHostlist(&dp, false, "dist/steam_vn.txt"));
